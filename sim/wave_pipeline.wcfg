@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Author: John Bagshaw
+  SPDX-License-Identifier: Apache-2.0
+  Shot 1: end-to-end pipeline executes one packet.
+-->
+<wave_config>
+  <wave_state />
+  <db_ref_list>
+    <db_ref path="smoke.wdb" id="1">
+      <top_modules>
+        <top_module name="tb_top" />
+      </top_modules>
+    </db_ref>
+  </db_ref_list>
+  <zoom_setting>
+    <ZoomStartTime time="0fs" />
+    <ZoomEndTime   time="50000ps" />
+    <Cursor1Time   time="2500ps" />
+  </zoom_setting>
+  <wvobject type="divider" fp_name="Input AXI-Stream" />
+  <wvobject type="logic"   fp_name="/tb_top/aclk" />
+  <wvobject type="logic"   fp_name="/tb_top/s_axis_tvalid" />
+  <wvobject type="logic"   fp_name="/tb_top/s_axis_tready" />
+  <wvobject type="logic"   fp_name="/tb_top/s_axis_tlast" />
+  <wvobject type="logic_vector" fp_name="/tb_top/s_axis_tuser" />
+  <wvobject type="logic_vector" fp_name="/tb_top/s_axis_tdata" />
+
+  <wvobject type="divider" fp_name="Parser stage" />
+  <wvobject type="logic"   fp_name="/tb_top/dut/u_parser/parsed_meta_valid" />
+  <wvobject type="logic_vector" fp_name="/tb_top/dut/u_parser/parsed_meta" />
+
+  <wvobject type="divider" fp_name="Hash + flow table" />
+  <wvobject type="logic_vector" fp_name="/tb_top/dut/u_hash/hash_out" />
+  <wvobject type="logic_vector" fp_name="/tb_top/dut/u_hash/bucket_idx" />
+  <wvobject type="logic"   fp_name="/tb_top/dut/u_flow_table/hit_out" />
+  <wvobject type="logic_vector" fp_name="/tb_top/dut/u_flow_table/hit_way_out" />
+  <wvobject type="logic_vector" fp_name="/tb_top/dut/u_flow_table/hit_bucket_out" />
+
+  <wvobject type="divider" fp_name="Score + action" />
+  <wvobject type="logic_vector" fp_name="/tb_top/dut/u_score/score_out">
+    <wave_color>0x00ffff</wave_color>
+    <wave_format>ANALOG</wave_format>
+    <wave_height>32</wave_height>
+  </wvobject>
+  <wvobject type="logic_vector" fp_name="/tb_top/dut/u_policy/action_code">
+    <radix>ASCII</radix>
+  </wvobject>
+
+  <wvobject type="divider" fp_name="Output AXI-Stream" />
+  <wvobject type="logic"   fp_name="/tb_top/m_axis_tvalid" />
+  <wvobject type="logic"   fp_name="/tb_top/m_axis_tready" />
+  <wvobject type="logic_vector" fp_name="/tb_top/m_axis_tuser" />
+</wave_config>

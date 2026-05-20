@@ -1,0 +1,8 @@
+# Author: John Bagshaw
+# SPDX-License-Identifier: Apache-2.0
+#
+# Phase 1 golden model uses only the Python standard library, but we pin
+# a minimum interpreter version. requirements.txt is intentionally empty
+# of third-party packages so the golden model runs in any stock CPython.
+#
+# Required: Python >= 3.9

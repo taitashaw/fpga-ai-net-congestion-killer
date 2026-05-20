@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Author: John Bagshaw
+  SPDX-License-Identifier: Apache-2.0
+  Shot 3: RMW bypass on 4 back-to-back same-flow packets.
+-->
+<wave_config>
+  <wave_state />
+  <db_ref_list>
+    <db_ref path="rmw_stress.wdb" id="1">
+      <top_modules><top_module name="tb_top" /></top_modules>
+    </db_ref>
+  </db_ref_list>
+
+  <wvobject type="divider" fp_name="RMW bypass internals" />
+  <wvobject type="logic_vector" fp_name="/tb_top/dut/u_flow_table/s0_read_addr" />
+  <wvobject type="logic_vector" fp_name="/tb_top/dut/u_flow_table/s2_write_addr" />
+  <wvobject type="logic_vector" fp_name="/tb_top/dut/u_flow_table/s3_write_addr" />
+  <wvobject type="logic" fp_name="/tb_top/dut/u_flow_table/bypass_hit_s2" />
+  <wvobject type="logic" fp_name="/tb_top/dut/u_flow_table/bypass_hit_s3" />
+  <wvobject type="logic_vector" fp_name="/tb_top/dut/u_flow_table/packet_count_read" />
+  <wvobject type="logic_vector" fp_name="/tb_top/dut/u_flow_table/packet_count_writeback" />
+
+  <wvobject type="divider" fp_name="Score + action escalation" />
+  <wvobject type="logic_vector" fp_name="/tb_top/dut/u_score/score_out">
+    <wave_format>ANALOG</wave_format>
+    <wave_height>32</wave_height>
+  </wvobject>
+  <wvobject type="logic_vector" fp_name="/tb_top/dut/u_policy/action_code">
+    <radix>ASCII</radix>
+  </wvobject>
+</wave_config>

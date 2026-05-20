@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Author: John Bagshaw
+  SPDX-License-Identifier: Apache-2.0
+  Shot 4: 30% output stall, zero packet loss.
+-->
+<wave_config>
+  <wave_state />
+  <db_ref_list>
+    <db_ref path="random_bp.wdb" id="1">
+      <top_modules><top_module name="tb_top" /></top_modules>
+    </db_ref>
+  </db_ref_list>
+
+  <wvobject type="divider" fp_name="Output backpressure" />
+  <wvobject type="logic" fp_name="/tb_top/m_axis_tvalid" />
+  <wvobject type="logic" fp_name="/tb_top/m_axis_tready" />
+  <wvobject type="logic" fp_name="/tb_top/dut/u_axis_packet_fifo/wr_full" />
+  <wvobject type="logic_vector" fp_name="/tb_top/dut/u_axis_packet_fifo/fill_level">
+    <wave_format>ANALOG</wave_format>
+    <wave_height>64</wave_height>
+  </wvobject>
+
+  <wvobject type="divider" fp_name="Input backpressure propagation" />
+  <wvobject type="logic" fp_name="/tb_top/s_axis_tvalid" />
+  <wvobject type="logic" fp_name="/tb_top/s_axis_tready" />
+</wave_config>

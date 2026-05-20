@@ -1,0 +1,69 @@
+# Vivado project artifacts (auto-generated, multi-GB, not portable)
+ai_net_congestion_killer_soc/
+*_soc/
+*.runs/
+*.cache/
+*.gen/
+*.hw/
+*.ip_user_files/
+*.sim/
+xsim.dir/
+.Xil/
+
+# Vivado / XSim logs and journals
+build/
+*.jou
+*.log
+*.str
+*.wdb
+*.pb
+*.rpx
+*.wcfg.bak
+hd_visual/
+webtalk*.log
+webtalk*.jou
+xelab*.log
+xelab*.jou
+xvlog*.log
+xvlog*.jou
+
+# Vivado temp / edit-project files
+*.xpr
+tmp_edit_*
+component.xml.bak
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Editor / IDE / tool state
+.vscode/
+.idea/
+.claude/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Internal prompt / dev-process files
+PROMPT.md
+PHASE_*_PROMPT.md
+scratch/
+notes_private/
+
+# Backup files from refactor iterations
+*.bak
+*.v1_0_backup
+
+# Generated test vectors and traces (regenerable via python/)
+trace_*.csv
+trace_*.sv_in
+expected_*.csv
+expected_*.sv_in
+score_test_vectors.csv
+toeplitz_vectors.sv_in

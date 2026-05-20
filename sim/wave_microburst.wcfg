@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Author: John Bagshaw
+  SPDX-License-Identifier: Apache-2.0
+  Shot 2: burst is detected and action escalates.
+-->
+<wave_config>
+  <wave_state />
+  <db_ref_list>
+    <db_ref path="microburst.wdb" id="1">
+      <top_modules><top_module name="tb_top" /></top_modules>
+    </db_ref>
+  </db_ref_list>
+  <wvobject type="divider" fp_name="Burst flow EWMAs" />
+  <wvobject type="logic_vector" fp_name="/tb_top/dut/u_flow_table/burst_flow_ewma_fast">
+    <wave_format>ANALOG</wave_format>
+    <wave_height>64</wave_height>
+  </wvobject>
+  <wvobject type="logic_vector" fp_name="/tb_top/dut/u_flow_table/burst_flow_ewma_slow">
+    <wave_format>ANALOG</wave_format>
+    <wave_height>64</wave_height>
+  </wvobject>
+
+  <wvobject type="divider" fp_name="Microburst detector" />
+  <wvobject type="logic" fp_name="/tb_top/dut/u_microburst/burst_flag" />
+  <wvobject type="logic" fp_name="/tb_top/dut/u_microburst/ia_compress_flag" />
+
+  <wvobject type="divider" fp_name="Score" />
+  <wvobject type="logic_vector" fp_name="/tb_top/dut/u_score/score_out">
+    <wave_format>ANALOG</wave_format>
+    <wave_height>64</wave_height>
+  </wvobject>
+  <wvobject type="logic_vector" fp_name="/tb_top/dut/u_policy/th_mark">
+    <wave_format>ANALOG</wave_format>
+  </wvobject>
+  <wvobject type="logic_vector" fp_name="/tb_top/dut/u_policy/th_rate_limit">
+    <wave_format>ANALOG</wave_format>
+  </wvobject>
+  <wvobject type="logic_vector" fp_name="/tb_top/dut/u_policy/th_drop">
+    <wave_format>ANALOG</wave_format>
+  </wvobject>
+
+  <wvobject type="divider" fp_name="Action escalation" />
+  <wvobject type="logic_vector" fp_name="/tb_top/dut/u_policy/action_code">
+    <radix>ASCII</radix>
+  </wvobject>
+  <wvobject type="logic" fp_name="/tb_top/m_action_axis_tvalid" />
+
+  <wvobject type="divider" fp_name="Global counters" />
+  <wvobject type="logic_vector" fp_name="/tb_top/dut/u_policy/mark_count" />
+  <wvobject type="logic_vector" fp_name="/tb_top/dut/u_policy/rate_limit_count" />
+  <wvobject type="logic_vector" fp_name="/tb_top/dut/u_policy/drop_count" />
+  <wvobject type="logic_vector" fp_name="/tb_top/dut/u_policy/pfc_count" />
+</wave_config>
