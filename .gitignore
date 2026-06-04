@@ -44,7 +44,6 @@ venv/
 # Editor / IDE / tool state
 .vscode/
 .idea/
-.claude/
 *.swp
 *.swo
 *~
