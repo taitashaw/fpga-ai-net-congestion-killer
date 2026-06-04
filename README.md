@@ -4,7 +4,7 @@ Hardware-accelerated network congestion control for AI training clusters and Sma
 
 Author: **John Bagshaw** — Senior FPGA Design Engineer (8+ years)
 
-![Block diagram](docs/img/block_diagram.png)
+![Block diagram](docs/img/block_diagram.png?v=2)
 
 ---
 
