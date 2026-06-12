@@ -36,7 +36,7 @@ module top_ai_net_congestion_killer
   parameter bit    USE_HLS_EXPORT      = 1'b0,
   parameter bit    USE_AMD_DIV_IP      = 1'b0,
   parameter bit    SIM_FORCE_TIMESTAMP = 1'b0,
-  parameter int    DIVIDER_LATENCY     = 16
+  parameter int    DIVIDER_LATENCY     = 17
 ) (
   input  logic                       aclk_data,
   input  logic                       aresetn_data,
@@ -138,6 +138,15 @@ module top_ai_net_congestion_killer
   logic [TUSER_W-1:0]  parser_out_tuser;
   logic                parser_out_tvalid;
   logic                parser_out_tready;
+  logic                ft_in_stall;
+  logic                pktfifo_s_tvalid;
+  logic                pktfifo_s_tready;
+  // Same-bucket hazard backpressure from the flow table: hold the parser (and
+  // therefore the source and the packet-FIFO write) while the flow table cannot
+  // accept a new packet. parsed_meta_valid stops within ~2 cycles, draining the
+  // hash pipeline into the flow table's input FIFO.
+  assign parser_out_tready = pktfifo_s_tready & ~ft_in_stall;
+  assign pktfifo_s_tvalid  = parser_out_tvalid & ~ft_in_stall;
   logic                parser_out_tlast;
   parsed_meta_t        parsed_meta;
   logic                parsed_meta_valid;
@@ -215,6 +224,7 @@ module top_ai_net_congestion_killer
     .tag                         (tag),
     .hash_valid                  (hash_valid),
     .parsed_meta                 (parsed_meta_after_hash),
+    .in_stall                    (ft_in_stall),
     .entry_out                   (ft_entry_out),
     .hit_bucket_out              (ft_hit_bucket),
     .hit_way_out                 (ft_hit_way),
@@ -293,8 +303,8 @@ module top_ai_net_congestion_killer
   // cycles (FT_DELAY) and the microburst outputs by 14 cycles
   // (MB_DELAY). Both end at T_ft + 16.
   // ---------------------------------------------------------------------------
-  localparam int FT_DELAY = DIVIDER_LATENCY;        // 16
-  localparam int MB_DELAY = DIVIDER_LATENCY - 2;    // 14
+  localparam int FT_DELAY = DIVIDER_LATENCY;        // 17
+  localparam int MB_DELAY = DIVIDER_LATENCY - 2;    // 15
 
   logic                            mb_burst_flag_pipe        [MB_DELAY-1:0];
   logic                            mb_ia_compress_flag_pipe  [MB_DELAY-1:0];
@@ -459,8 +469,8 @@ module top_ai_net_congestion_killer
     .s_tdata     (parser_out_tdata),
     .s_tkeep     (parser_out_tkeep),
     .s_tuser     (parser_out_tuser),
-    .s_tvalid    (parser_out_tvalid),
-    .s_tready    (parser_out_tready),
+    .s_tvalid    (pktfifo_s_tvalid),
+    .s_tready    (pktfifo_s_tready),
     .s_tlast     (parser_out_tlast),
     .m_tdata     (fifo_tdata),
     .m_tkeep     (fifo_tkeep),
