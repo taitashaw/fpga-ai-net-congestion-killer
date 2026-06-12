@@ -47,42 +47,43 @@ module inter_arrival_recip #(
   // the value level; gate-level timing is approximate.
   generate
     if (!USE_AMD_DIV_IP) begin : g_behavioral
+      // The 65536 / divisor reciprocal is computed by the fully-pipelined
+      // pipe_divu (II=1) rather than a combinational '/'. 65536 = 1<<16 is a
+      // 17-bit dividend, so the divider has 17 stages -> the module latency is
+      // fixed at 17. The caller's LATENCY parameter must therefore be 17 (the
+      // top sets DIVIDER_LATENCY = 17); the value produced is bit-identical to
+      // the previous combinational divide.
+      // synthesis translate_off
+      initial if (LATENCY != 17)
+        $error("inter_arrival_recip behavioral path requires LATENCY=17, got %0d", LATENCY);
+      // synthesis translate_on
       logic [16:0] divisor;
-      logic [16:0] quotient_full;
-      logic [7:0]  quotient_sat;
-
       assign divisor = (min_inter_arrival_in == '0)
                        ? 17'd1
                        : {1'b0, min_inter_arrival_in};
 
-      // Combinational compute. The /-operator on a 17-bit dividend
-      // (1<<16) by a 17-bit divisor matches the golden model exactly.
-      assign quotient_full = 17'd65536 / divisor;
-      assign quotient_sat  = sat8_local(quotient_full);
+      logic [16:0] quotient_full;
+      logic        quotient_valid;
+      logic        unused_pld;
 
-      // LATENCY-deep shift register for the data and valid.
-      logic [7:0] data_pipe [LATENCY-1:0];
-      logic       valid_pipe [LATENCY-1:0];
+      pipe_divu #(
+        .DIVIDEND_W (17),
+        .DIVISOR_W  (17),
+        .PAYLOAD_W  (1)
+      ) u_recip_div (
+        .aclk        (aclk),
+        .aresetn     (aresetn),
+        .in_valid    (valid_in),
+        .dividend    (17'd65536),
+        .divisor     (divisor),
+        .payload_in  (1'b0),
+        .out_valid   (quotient_valid),
+        .quotient    (quotient_full),
+        .payload_out (unused_pld)
+      );
 
-      integer i;
-      always_ff @(posedge aclk) begin
-        if (!aresetn) begin
-          for (i = 0; i < LATENCY; i = i + 1) begin
-            data_pipe[i]  <= '0;
-            valid_pipe[i] <= 1'b0;
-          end
-        end else begin
-          data_pipe[0]  <= quotient_sat;
-          valid_pipe[0] <= valid_in;
-          for (i = 1; i < LATENCY; i = i + 1) begin
-            data_pipe[i]  <= data_pipe[i-1];
-            valid_pipe[i] <= valid_pipe[i-1];
-          end
-        end
-      end
-
-      assign pkt_rate_norm_out = data_pipe[LATENCY-1];
-      assign valid_out         = valid_pipe[LATENCY-1];
+      assign pkt_rate_norm_out = sat8_local(quotient_full);
+      assign valid_out         = quotient_valid;
     end else begin : g_amd_div
       // Phase 3 instantiation of div_gen_v5_1 goes here. Tie-off in
       // Phase 2 so behavioral elaborates cleanly.

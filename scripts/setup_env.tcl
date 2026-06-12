@@ -36,6 +36,7 @@ set ::RTL_SOURCES [list \
   [file join $::RTL_DIR axi_stream_if.sv] \
   [file join $::RTL_DIR axis_packet_fifo.sv] \
   [file join $::RTL_DIR axis_pipeline_register.sv] \
+  [file join $::RTL_DIR pipe_divu.sv] \
   [file join $::RTL_DIR inter_arrival_recip.sv] \
   [file join $::RTL_DIR packet_metadata_parser.sv] \
   [file join $::RTL_DIR flow_hash_engine.sv] \

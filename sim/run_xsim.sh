@@ -35,6 +35,7 @@ if [[ ! -d xsim.dir/work.tb_top ]]; then
     "$ROOT/rtl/packet_metadata_pkg.sv" \
     "$ROOT/rtl/axis_pipeline_register.sv" \
     "$ROOT/rtl/axis_packet_fifo.sv" \
+    "$ROOT/rtl/pipe_divu.sv" \
     "$ROOT/rtl/inter_arrival_recip.sv" \
     "$ROOT/rtl/packet_metadata_parser.sv" \
     "$ROOT/rtl/flow_hash_engine.sv" \

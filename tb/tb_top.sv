@@ -107,7 +107,7 @@ module tb_top;
     .USE_HLS_EXPORT      (1'b0),
     .USE_AMD_DIV_IP      (1'b0),
     .SIM_FORCE_TIMESTAMP (1'b1),
-    .DIVIDER_LATENCY     (16)
+    .DIVIDER_LATENCY     (17)
   ) dut (
     .aclk_data            (aclk),
     .aresetn_data         (aresetn_data),
