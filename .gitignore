@@ -66,3 +66,10 @@ expected_*.csv
 expected_*.sv_in
 score_test_vectors.csv
 toeplitz_vectors.sv_in
+reports/
+clockInfo.txt
+cong/
+iter_100_*.txt
+*.jou
+*.log
+.Xil/
